@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}<section class="panel narrow"><h1>{{ t('register') }}</h1>
+<button class="secondary full" type="button" onclick="speakText('{{ 'ನಮಸ್ಕಾರ ರೈತರೇ. ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಗ್ರಾಮದ ಹೆಸರನ್ನು ಹೇಳಿ.' if lang=='kn' else ('नमस्ते किसान। अपना नाम और गाँव दर्ज करें।' if lang=='hi' else 'Hello farmer. Please enter your name and village.') }}')">{{ t('listen') }}</button>
+<form method="post"><label>{{ t('name') }}</label><div class="inputrow"><input id="name" name="name" required><button type="button" class="mic" onclick="voiceFill('name')">🎤</button></div>
+<label>{{ t('phone') }}</label><input name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required>
+<label>{{ t('village') }}</label><div class="inputrow"><input id="village" name="village"><button type="button" class="mic" onclick="voiceFill('village')">🎤</button></div>
+<label>{{ t('language') }}</label><select name="language"><option value="kn" {% if lang=='kn' %}selected{% endif %}>ಕನ್ನಡ</option><option value="en" {% if lang=='en' %}selected{% endif %}>English</option><option value="hi" {% if lang=='hi' %}selected{% endif %}>हिन्दी</option></select>
+<label>{{ t('password') }}</label><input name="password" type="password" minlength="6" required><button class="full">{{ t('create') }}</button></form>
+<p>{{ t('already') }} <a href="{{ url_for('login') }}">{{ t('login_link') }}</a></p></section>{% endblock %}

@@ -1,0 +1,130 @@
+{% extends "base.html" %}{% block content %}
+<section class="panel narrow disease-panel"><h1>🌿 {{ t('camera_title') }}</h1><p>{{ t('camera_help') }}</p>
+<div class="camera-box"><video id="plantVideo" autoplay playsinline muted hidden></video><canvas id="plantCanvas" hidden></canvas><img id="plantPreview" class="preview" alt="Plant preview" hidden><p id="cameraStatus" class="camera-status" aria-live="polite"></p></div>
+<div class="camera-actions"><button type="button" id="startCamera">📷 {{ t('camera_start') }}</button><button type="button" id="takePhoto" disabled>📸 {{ t('camera_capture') }}</button><button type="button" id="stopCamera" class="secondary" disabled>{{ t('camera_stop') }}</button></div>
+<form method="post" enctype="multipart/form-data" id="diseaseForm"><label for="plantImage">{{ t('upload') }}</label><input type="file" id="plantImage" name="plant_image" accept="image/jpeg,image/png,image/webp" capture="environment" required><button class="full" type="submit" id="analyzeButton">🔍 {{ t('diagnose') }}</button></form>
+{% if uploaded %}<img class="preview" src="{{ url_for('static',filename='uploads/'+uploaded) }}" alt="Uploaded plant photo">{% endif %}
+{% if diagnosis %}<div class="alert info diagnosis-result"><strong>{{ t('diagnosis_result') }}</strong><p>{{ diagnosis }}</p></div>{% endif %}</section>
+<script>
+(() => {
+  const video = document.getElementById('plantVideo');
+  const canvas = document.getElementById('plantCanvas');
+  const preview = document.getElementById('plantPreview');
+  const fileInput = document.getElementById('plantImage');
+  const startBtn = document.getElementById('startCamera');
+  const captureBtn = document.getElementById('takePhoto');
+  const stopBtn = document.getElementById('stopCamera');
+  const status = document.getElementById('cameraStatus');
+  const form = document.getElementById('diseaseForm');
+  const analyzeBtn = document.getElementById('analyzeButton');
+  let stream = null;
+  let previewUrl = null;
+
+  const messages = {
+    secure: 'Camera needs a secure page. Open AgriHub using http://localhost:5000 (not a file or network IP address).',
+    unsupported: 'This browser does not support camera access. Update Chrome or choose a plant photo below.',
+    denied: 'Camera permission was blocked. Click the camera icon near the address bar, allow Camera, then reload this page.',
+    missing: 'No camera was found. Connect a webcam or choose a plant photo below.',
+    busy: 'The camera is being used by another app. Close other camera apps and try again.',
+    failed: 'Could not start the camera. Check browser permission or choose a plant photo below.',
+    ready: 'Camera is ready. Place the plant in view and take a picture.',
+    wait: 'Starting camera…'
+  };
+
+  function stopCamera() {
+    if (stream) stream.getTracks().forEach(track => track.stop());
+    stream = null;
+    video.srcObject = null;
+    video.hidden = true;
+    captureBtn.disabled = true;
+    stopBtn.disabled = true;
+  }
+
+  startBtn.addEventListener('click', async () => {
+    status.textContent = messages.wait;
+    startBtn.disabled = true;
+    try {
+      if (!window.isSecureContext) throw new Error('INSECURE');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('UNSUPPORTED');
+      stopCamera();
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+      } catch (firstError) {
+        // Some laptop webcams do not support the preferred camera constraint.
+        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      }
+      video.srcObject = stream;
+      video.hidden = false;
+      await new Promise((resolve, reject) => {
+        if (video.readyState >= 1) return resolve();
+        video.onloadedmetadata = resolve;
+        video.onerror = reject;
+        setTimeout(() => reject(new Error('VIDEO_TIMEOUT')), 10000);
+      });
+      await video.play();
+      if (video.videoWidth === 0 || video.videoHeight === 0) throw new Error('VIDEO_TIMEOUT');
+      preview.hidden = true;
+      captureBtn.disabled = false;
+      stopBtn.disabled = false;
+      status.textContent = messages.ready;
+    } catch (error) {
+      stopCamera();
+      if (error.message === 'INSECURE') status.textContent = messages.secure;
+      else if (error.message === 'UNSUPPORTED') status.textContent = messages.unsupported;
+      else if (error.name === 'NotAllowedError' || error.name === 'SecurityError') status.textContent = messages.denied;
+      else if (error.name === 'NotFoundError' || error.name === 'DevicesNotFoundError') status.textContent = messages.missing;
+      else if (error.name === 'NotReadableError' || error.name === 'TrackStartError') status.textContent = messages.busy;
+      else status.textContent = messages.failed;
+      console.error('AgriHub camera error:', error);
+    } finally {
+      startBtn.disabled = false;
+    }
+  });
+
+  captureBtn.addEventListener('click', () => {
+    if (!stream || !video.videoWidth) {
+      status.textContent = messages.failed;
+      return;
+    }
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const context = canvas.getContext('2d');
+    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+    canvas.toBlob(blob => {
+      if (!blob) { status.textContent = messages.failed; return; }
+      const file = new File([blob], 'plant-camera.jpg', { type: 'image/jpeg' });
+      const transfer = new DataTransfer();
+      transfer.items.add(file);
+      fileInput.files = transfer.files;
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = URL.createObjectURL(blob);
+      preview.src = previewUrl;
+      preview.hidden = false;
+      status.textContent = 'Photo captured. Now select Analyze plant picture.';
+      stopCamera();
+    }, 'image/jpeg', 0.9);
+  });
+
+  stopBtn.addEventListener('click', () => {
+    stopCamera();
+    status.textContent = 'Camera stopped.';
+  });
+
+  fileInput.addEventListener('change', () => {
+    if (!fileInput.files || !fileInput.files[0]) return;
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = URL.createObjectURL(fileInput.files[0]);
+    preview.src = previewUrl;
+    preview.hidden = false;
+    status.textContent = 'Photo selected. Now select Analyze plant picture.';
+    stopCamera();
+  });
+
+  form.addEventListener('submit', () => {
+    stopCamera();
+    analyzeBtn.disabled = true;
+    analyzeBtn.textContent = 'Analyzing…';
+  });
+  window.addEventListener('pagehide', stopCamera);
+})();
+</script>{% endblock %}

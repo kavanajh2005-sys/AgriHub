@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<section class="panel narrow"><h1>{{ t('profile') }}</h1><form method="post">
+<label>{{ t('name') }}</label><input name="name" value="{{ farmer.name }}" required><label>{{ t('phonefixed') }}</label><input value="{{ farmer.phone }}" disabled>
+<label>{{ t('village') }}</label><input name="village" value="{{ farmer.village }}"><label>{{ t('language') }}</label>
+<select name="language"><option value="kn" {% if farmer.language=='kn' %}selected{% endif %}>ಕನ್ನಡ</option><option value="en" {% if farmer.language=='en' %}selected{% endif %}>English</option><option value="hi" {% if farmer.language=='hi' %}selected{% endif %}>हिन्दी</option></select>
+<button class="full">{{ t('save') }}</button></form></section>{% endblock %}

@@ -1,0 +1,32 @@
+*{box-sizing:border-box}body{margin:0;background:#f1f7ef;color:#203126;font-family:Arial,"Noto Sans Kannada",sans-serif}
+.topbar{background:#1d7139;color:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{color:white;text-decoration:none;font-size:24px;font-weight:bold}nav{display:flex;gap:15px;flex-wrap:wrap}nav a{color:white;text-decoration:none}
+.main{width:min(1000px,92%);margin:28px auto;min-height:75vh}footer{text-align:center;color:#68776b;padding:20px}
+.panel,.welcome{background:white;padding:26px;border-radius:15px;box-shadow:0 4px 18px #173d1910}.narrow{max-width:570px;margin:24px auto}
+h1{color:#1d7139;margin-top:0}label{display:block;font-weight:bold;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #cbd8ce;border-radius:8px;font:inherit;margin-bottom:8px;background:white}
+button,.button{display:inline-block;background:#238447;color:white;border:0;padding:13px 18px;border-radius:8px;cursor:pointer;font-weight:bold;text-decoration:none;text-align:center}
+.secondary{background:#526b59}.full{width:100%;margin-top:12px}.inputrow{display:flex;gap:8px;align-items:flex-start}.inputrow input,.inputrow textarea{flex:1}.mic{min-width:55px;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-top:20px}.tile{display:block;background:white;padding:22px;border-radius:13px;text-decoration:none;color:#203126;box-shadow:0 4px 18px #173d1910;font-size:28px}.tile h3{font-size:18px;color:#1d7139}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px;margin-top:18px}.info{background:#edf7ee;padding:18px;border-radius:10px;margin-top:15px}
+.alert{padding:13px 15px;border-radius:8px;margin:12px 0}.success{background:#ddf4e2}.danger{background:#fde5e2}.note{font-size:14px;color:#66756b}
+.langgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:25px 0}.langgrid a{padding:24px;border:2px solid #d6e7d9;border-radius:12px;text-decoration:none;color:#1d7139;font-size:24px;font-weight:bold}.langgrid small{display:block;font-size:14px}
+.center{text-align:center}.preview{max-width:100%;max-height:280px;border-radius:10px;margin-top:15px}.answer{white-space:pre-wrap;line-height:1.6}.search{display:flex;gap:8px}.search input{flex:1}
+@media(max-width:600px){.topbar{justify-content:center}nav{justify-content:center}.panel{padding:19px}.langgrid{grid-template-columns:1fr}}
+
+
+/* Floating multilingual voice assistant */
+.voice-launcher{position:fixed;right:20px;bottom:20px;z-index:1000}
+.voice-fab{border-radius:30px;box-shadow:0 5px 18px #102b1760;font-size:15px}
+.voice-panel{position:absolute;right:0;bottom:62px;width:min(370px,calc(100vw - 32px));background:#fff;border:1px solid #d5e3d8;border-radius:15px;padding:16px;box-shadow:0 8px 30px #102b1730}
+.voice-head{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#1d7139;font-size:17px}
+.voice-close{padding:3px 10px;background:#e8f1e9;color:#203126;font-size:22px}
+.voice-hint,.voice-status{font-size:13px;color:#65766a}
+.voice-panel textarea{resize:vertical;min-height:72px}
+.voice-actions{display:flex;gap:8px}
+.voice-actions button{flex:1}
+.voice-answer{white-space:pre-wrap;line-height:1.55;max-height:230px;overflow:auto;background:#edf7ee;padding:12px;border-radius:9px;margin-top:12px}
+.voice-panel button:disabled{opacity:.6;cursor:wait}
+@media(max-width:480px){.voice-launcher{right:12px;bottom:12px}.voice-panel{right:-4px}}
+
+.disease-panel .camera-box{margin:14px 0;background:#eef4ef;border-radius:12px;overflow:hidden}.disease-panel video{display:block;width:100%;max-height:420px;object-fit:contain;background:#17251b}.disease-panel .camera-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.disease-panel .camera-actions button{flex:1;min-width:130px}.disease-panel .camera-status{font-size:13px;color:#9a4b16;padding:0 10px}.disease-panel input[type=file]{width:100%;margin:8px 0 14px}.diagnosis-result{white-space:pre-wrap;line-height:1.6;margin-top:16px}

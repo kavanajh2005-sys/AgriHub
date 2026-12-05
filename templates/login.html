@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<section class="panel narrow"><h1>{{ t('login') }}</h1>
+<button class="secondary full" type="button" onclick="speakText('{{ 'ನಮಸ್ಕಾರ. ನಿಮ್ಮ ದೂರವಾಣಿ ಸಂಖ್ಯೆ ಮತ್ತು ಗುಪ್ತಪದ ನಮೂದಿಸಿ.' if lang=='kn' else ('नमस्ते। अपना मोबाइल नंबर और पासवर्ड दर्ज करें।' if lang=='hi' else 'Hello. Enter your phone number and password.') }}')">{{ t('listen') }}</button>
+<form method="post"><label>{{ t('phone') }}</label><input name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required>
+<label>{{ t('password') }}</label><input name="password" type="password" required><button class="full">{{ t('login_link') }}</button></form>
+<p>{{ t('new') }} <a href="{{ url_for('register') }}">{{ t('register_link') }}</a></p></section>{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}<section class="welcome"><h1>{{ t('welcome') }}, {{ session.get('farmer_name') }}! 👨‍🌾</h1><p>{{ t('sub') }}</p>
+<button class="secondary" onclick="speakText('{{ 'ನಮಸ್ಕಾರ ರೈತರೇ! ಆಗ್ರಿಹಬ್‌ಗೆ ಸ್ವಾಗತ. ನಿಮಗೆ ಯಾವ ಸಹಾಯ ಬೇಕು?' if lang=='kn' else 'Welcome to AgriHub. What farming help do you need?' }}')">🔊 {{ t('voice') }}</button></section>
+<section class="grid">
+<a class="tile" href="{{ url_for('crops') }}">🌾<h3>{{ t('crop') }}</h3></a><a class="tile" href="{{ url_for('weather') }}">🌦️<h3>{{ t('weather') }}</h3></a>
+<a class="tile" href="{{ url_for('assistant') }}">🤖<h3>{{ t('assistant') }}</h3></a><a class="tile" href="{{ url_for('disease') }}">🍃<h3>{{ t('disease') }}</h3></a>
+<a class="tile" href="{{ url_for('fertilizer') }}">🧪<h3>{{ t('fertilizer') }}</h3></a><a class="tile" href="{{ url_for('market') }}">💰<h3>{{ t('market') }}</h3></a>
+<a class="tile" href="{{ url_for('schemes') }}">🏛️<h3>{{ t('schemes') }}</h3></a><a class="tile" href="{{ url_for('profile') }}">👨‍🌾<h3>{{ t('profile') }}</h3></a><a class="tile" href="{{ url_for('machinery') }}">🚜<h3>{{ t('machinery') }}</h3></a><a class="tile" href="{{ url_for('labour') }}">👩‍🌾<h3>{{ t('labour') }}</h3></a><a class="tile" href="{{ url_for('my_bookings') }}">📋<h3>{{ t('bookings') }}</h3></a></section>{% endblock %}

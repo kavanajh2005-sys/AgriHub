@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block content %}<section class="panel"><h1>🌾 {{ t('crop') }}</h1><form class="search"><input name="q" placeholder="{{ t('search') }}"><button>{{ t('search') }}</button></form>
+<div class="cards">{% for c in crops %}<article class="info"><h3>{{ c[0] }}</h3><p><b>{{ t('season') }}:</b> {{ c[1] }}</p><p><b>{{ t('soil') }}:</b> {{ c[2] }}</p><p><b>{{ t('tips') }}:</b> {{ c[3] }}</p></article>{% else %}<p>{{ t('noresult') }}</p>{% endfor %}</div></section>{% endblock %}

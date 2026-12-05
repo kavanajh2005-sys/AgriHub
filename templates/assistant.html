@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block content %}<section class="panel narrow"><h1>🤖 {{ t('assistant') }}</h1><p>{{ t('voicehelp') }}</p>
+<form method="post"><label>{{ t('ask') }}</label><div class="inputrow"><textarea id="question" name="question" rows="4" required>{{ question }}</textarea><button type="button" class="mic" onclick="voiceFill('question')">🎤</button></div><button class="full">{{ t('askbtn') }}</button></form>
+{% if answer %}<div class="info"><h3>{{ t('answer') }}</h3><p id="answer" class="answer">{{ answer }}</p><button class="secondary full" onclick="speakElement('answer')">🔊 {{ t('read') }}</button></div>{% endif %}</section>{% endblock %}

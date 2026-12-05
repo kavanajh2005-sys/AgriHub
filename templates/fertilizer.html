@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block content %}<section class="panel narrow"><h1>🧪 {{ t('fertilizer') }}</h1><form method="post"><label>{{ t('selectcrop') }}</label><select name="crop" required><option value="">--</option>{% for x in fert %}<option value="{{ x[0] }}">{{ x[1] }}</option>{% endfor %}</select><button class="full">{{ t('show') }}</button></form>
+{% if item %}<div class="info"><h3>{{ item[1] }}</h3><p>{{ item[2] }}</p></div>{% endif %}<p class="note">{{ t('soilnote') }}</p></section>{% endblock %}
